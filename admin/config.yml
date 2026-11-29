@@ -1,0 +1,87 @@
+# =========================================================
+#  J CREATIVE 홈페이지 관리자 설정
+#  GitHub 저장소: KANG202677/www.jcreative.co.kr
+# =========================================================
+backend:
+  name: github
+  repo: KANG202677/www.jcreative.co.kr
+  branch: main
+  commit_messages:
+    update: "홈페이지 수정: {{slug}}"
+
+locale: ko
+site_url: https://jcreative.co.kr
+display_url: https://jcreative.co.kr
+logo_url: ""
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+
+  # ---------------- 뉴스 ----------------
+  - name: news
+    label: "뉴스"
+    editor: { preview: false }
+    files:
+      - name: news
+        label: "뉴스 관리"
+        file: content/news.json
+        fields:
+          - label: "뉴스 목록"
+            name: items
+            widget: list
+            add_to_top: true
+            label_singular: "뉴스"
+            summary: "{{fields.date}} · {{fields.title}}"
+            fields:
+              - { label: "날짜", name: date, widget: datetime, format: "YYYY.MM.DD", date_format: "YYYY.MM.DD", time_format: false, picker_utc: false }
+              - { label: "분류", name: cat, widget: select, options: ["공지", "보도", "프로젝트", "업계소식"], default: "공지" }
+              - { label: "제목", name: title, widget: string }
+              - { label: "본문", name: body, widget: text, hint: "문단을 나누려면 빈 줄을 한 줄 넣어 주세요." }
+              - { label: "대표 이미지 (선택)", name: image, widget: image, required: false, choose_url: false }
+              - { label: "기사 원문 링크 (선택)", name: link, widget: string, required: false, hint: "예) https://www.news.co.kr/..." }
+
+  # ---------------- 포트폴리오 ----------------
+  - name: clients
+    label: "포트폴리오 (고객사 로고)"
+    editor: { preview: false }
+    files:
+      - name: clients
+        label: "고객사 로고 관리"
+        file: content/clients.json
+        fields:
+          - label: "고객사 목록"
+            name: items
+            widget: list
+            label_singular: "고객사"
+            summary: "{{fields.name}}"
+            hint: "순서를 끌어서 바꿀 수 있습니다. 위에서부터 홈페이지에 표시됩니다."
+            fields:
+              - { label: "고객사명", name: name, widget: string }
+              - { label: "로고 이미지", name: logo, widget: image, choose_url: false, hint: "배경이 흰색이거나 투명한 가로형 로고를 권장합니다." }
+
+  # ---------------- 문구 · 연락처 ----------------
+  - name: settings
+    label: "홈페이지 문구 · 연락처"
+    editor: { preview: false }
+    files:
+      - name: company
+        label: "연락처 정보"
+        file: content/company.json
+        fields:
+          - { label: "이메일", name: email, widget: string }
+          - { label: "전화번호", name: tel, widget: string }
+          - { label: "주소", name: address, widget: string }
+
+      - name: texts
+        label: "메인 · 소개 문구"
+        file: content/texts.json
+        fields:
+          - { label: "첫 화면 - 굵은 문장", name: heroStrong, widget: string }
+          - { label: "첫 화면 - 설명 문장", name: heroText, widget: text }
+          - { label: "About - 제목", name: aboutTitle, widget: text, hint: "줄바꿈(Enter)이 그대로 반영됩니다." }
+          - { label: "About - 설명", name: aboutSub, widget: text }
+          - { label: "인사말 - 인용문", name: greetQuote, widget: text, hint: "줄바꿈(Enter)이 그대로 반영됩니다." }
+          - { label: "인사말 - 본문", name: greetBody, widget: text, hint: "문단을 나누려면 빈 줄을 한 줄 넣어 주세요." }
+          - { label: "Portfolio - 설명", name: portfolioSub, widget: text }
