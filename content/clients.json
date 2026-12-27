@@ -29,10 +29,6 @@
       "logo": "images/portfolio/pf04.jpg"
     },
     {
-      "name": "에이치엘비",
-      "logo": "images/portfolio/pf06.png"
-    },
-    {
       "name": "아가방앤컴퍼니",
       "logo": "/images/uploads/아가방앤컴퍼니-ci-누끼컷.png"
     },
@@ -67,6 +63,10 @@
     {
       "name": "버틀러",
       "logo": "images/portfolio/pf16.png"
+    },
+    {
+      "name": "에이치엘비(주)",
+      "logo": "/images/uploads/에이치엘비.png"
     }
   ]
 }
